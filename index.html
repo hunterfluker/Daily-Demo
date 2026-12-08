@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta
+            http-equiv="Content-Security-Policy"
+            content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; style-src-elem 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'none'; base-uri 'none'; form-action 'self'; object-src 'none';"
+        />
+        <meta name="referrer" content="no-referrer" />
+        <title>Daily — Personal Health &amp; Productivity Workspace (Demo)</title>
+        <link
+            rel="icon"
+            type="image/svg+xml"
+            href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%237DD8FB'/%3E%3Ccircle cx='12' cy='12' r='5' fill='%23FFFFFF'/%3E%3Ccircle cx='20' cy='20' r='5' fill='%23F8BCC9'/%3E%3C/svg%3E"
+        />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@400;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="styles.css" />
+    </head>
+    <body>
+        <!-- DEMO AUTH GATE -->
+        <section
+            id="authGate"
+            class="auth-screen"
+            aria-label="Demo sign in"
+        >
+            <div class="auth-grid">
+                <!-- Left: Sign In Form -->
+                <div class="auth-card">
+                    <div>
+                        <div class="sidebar-brand" style="padding: 0; margin-bottom: 14px">
+                            <div class="brand-logo" aria-hidden="true">
+                                <svg
+                                    width="20"
+                                    height="20"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2.2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                >
+                                    <circle cx="12" cy="12" r="9" />
+                                    <polyline points="12 7 12 12 15.5 14" />
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="brand-name">Daily</div>
+                                <div class="brand-tag">Interactive Portfolio Demo</div>
+                            </div>
+                        </div>
+                        <h1>Sign in to Workspace</h1>
+                        <p class="auth-sub">
+                            Enter one of the demo accounts on the right to preview either the full application or the unauthorized access guard.
+                        </p>
+                    </div>
+
+                    <form id="demoLoginForm" class="auth-form" novalidate>
+                        <div>
+                            <label class="field-label" for="demoEmail">Email Address</label>
+                            <input
+                                type="text"
+                                id="demoEmail"
+                                placeholder="demo@daily.app"
+                                autocomplete="off"
+                            />
+                        </div>
+                        <div>
+                            <label class="field-label" for="demoPassword">Password</label>
+                            <input
+                                type="password"
+                                id="demoPassword"
+                                placeholder="••••••••••••"
+                                autocomplete="off"
+                            />
+                        </div>
+                        <div id="demoAuthError" class="auth-error" role="alert"></div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; min-height: 42px">
+                            Sign In
+                        </button>
+                    </form>
+
+                    <div class="arch-note">
+                        <strong>Note for reviewers:</strong> This preview runs 100% locally in your browser with simulated auth and pre-seeded demo data. In production, access is gated by Firebase Auth + single-owner UID Firestore Security Rules.
+                    </div>
+                </div>
+
+                <!-- Right: Demo Credentials Panel -->
+                <div class="auth-card demo-guide">
+                    <div>
+                        <span class="badge badge-pink" style="margin-bottom: 8px">Demo Credentials</span>
+                        <h2>Try Both Auth Paths</h2>
+                        <p class="auth-sub">
+                            Use the quick buttons below or type either credential pair into the form.
+                        </p>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; gap: 12px">
+                        <div class="cred-box owner">
+                            <div class="cred-head">
+                                <span class="cred-title">1. Authorized Owner Account</span>
+                                <span class="badge badge-green">Grants Full Access</span>
+                            </div>
+                            <div class="cred-lines">
+                                <span><strong>Email:</strong> demo@daily.app</span>
+                                <span><strong>Password:</strong> pastel-owner-2026</span>
+                            </div>
+                            <div class="cred-actions">
+                                <button type="button" id="fillOwnerBtn" class="btn btn-outline btn-sm">
+                                    Fill Fields
+                                </button>
+                                <button type="button" id="loginOwnerBtn" class="btn btn-primary btn-sm">
+                                    Sign In as Owner &rarr;
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="cred-box denied">
+                            <div class="cred-head">
+                                <span class="cred-title">2. Unauthorized User Account</span>
+                                <span class="badge badge-danger">Triggers 403 Denied</span>
+                            </div>
+                            <div class="cred-lines">
+                                <span><strong>Email:</strong> guest@example.com</span>
+                                <span><strong>Password:</strong> wrong-account-403</span>
+                            </div>
+                            <div class="cred-actions">
+                                <button type="button" id="fillDeniedBtn" class="btn btn-outline btn-sm">
+                                    Fill Fields
+                                </button>
+                                <button type="button" id="loginDeniedBtn" class="btn btn-pink btn-sm">
+                                    Test Access Denied &rarr;
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="arch-note">
+                        Tip: Once inside the workspace, press <span class="kbd">Ctrl+K</span> for the command palette or click <strong>Log Out</strong> in the sidebar to return here.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 403 ACCESS DENIED SCREEN -->
+        <section
+            id="deniedScreen"
+            class="auth-screen"
+            aria-label="Access denied"
+            hidden
+        >
+            <div class="denied-card">
+                <span class="badge badge-danger">HTTP 403 &middot; Unauthorized UID</span>
+                <div class="denied-code">403</div>
+                <h1 style="margin: 0; font-size: 24px">Access Denied</h1>
+                <p style="margin: 0; font-size: 14px; color: var(--muted)">
+                    Your account authenticated, but its UID is not on the single-owner allowlist for this workspace. Access to all sub-views and data collections is blocked.
+                </p>
+                <div class="audit-log-box" id="deniedAuditBox"></div>
+                <div style="display: flex; gap: 10px; margin-top: 6px; flex-wrap: wrap; justify-content: center">
+                    <button type="button" id="deniedReturnBtn" class="btn btn-outline">
+                        &larr; Return to Login
+                    </button>
+                    <button type="button" id="deniedSwitchOwnerBtn" class="btn btn-primary">
+                        Switch to Authorized Demo Account &rarr;
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <div class="app-shell" id="appShell" hidden>
+            <!-- SIDEBAR NAVIGATION -->
+            <aside class="sidebar" aria-label="Primary navigation">
+                <div class="sidebar-brand">
+                    <div class="brand-logo" aria-hidden="true">
+                        <svg
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <circle cx="12" cy="12" r="9" />
+                            <polyline points="12 7 12 12 15.5 14" />
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="brand-name">Daily</div>
+                        <div class="brand-tag">Local Portfolio Preview</div>
+                    </div>
+                </div>
+
+                <button
+                    type="button"
+                    id="openCmdBtn"
+                    class="cmd-trigger"
+                    title="Open Command Palette"
+                >
+                    <span>Quick Jump / Actions...</span>
+                    <span class="kbd">Ctrl+K</span>
+                </button>
+
+                <div>
+                    <div class="nav-group-label">Workspace</div>
+                    <nav class="nav-list" id="sidebarNav"></nav>
+                </div>
+
+                <div class="sidebar-footer">
+                    <div class="local-pill">
+                        <span class="local-dot"></span>
+                        Local Storage Mode
+                    </div>
+                    <div class="sidebar-actions">
+                        <button
+                            type="button"
+                            id="exportWorkspaceBtn"
+                            class="btn btn-outline btn-sm"
+                        >
+                            Export JSON
+                        </button>
+                        <button
+                            type="button"
+                            id="resetDemoBtn"
+                            class="btn btn-pink btn-sm"
+                        >
+                            Reset Demo
+                        </button>
+                    </div>
+                    <button
+                        type="button"
+                        id="logoutDemoBtn"
+                        class="btn btn-outline btn-sm"
+                        style="width: 100%"
+                    >
+                        Log Out (Demo Auth)
+                    </button>
+                </div>
+            </aside>
+
+            <!-- MAIN VIEWPORT -->
+            <main class="workspace" id="workspace"></main>
+        </div>
+
+        <!-- COMMAND PALETTE MODAL -->
+        <div
+            class="modal-overlay"
+            id="cmdModal"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Command palette"
+        >
+            <div class="modal-box cmd-box">
+                <input
+                    type="search"
+                    id="cmdInput"
+                    placeholder="Type a command or view (e.g., meds, sleep, suika, 2048, reset)..."
+                    autocomplete="off"
+                />
+                <div class="cmd-list" id="cmdList"></div>
+            </div>
+        </div>
+
+        <!-- GENERIC MODAL CONTAINER (Edit Med Time / Add Med / Add Quote) -->
+        <div
+            class="modal-overlay"
+            id="appModal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="appModalTitle"
+        >
+            <div class="modal-box">
+                <div class="panel-title-row">
+                    <h3 id="appModalTitle">Dialog</h3>
+                    <button
+                        type="button"
+                        id="closeAppModalBtn"
+                        class="btn btn-outline btn-sm"
+                        aria-label="Close dialog"
+                    >
+                        Close
+                    </button>
+                </div>
+                <div id="appModalBody"></div>
+            </div>
+        </div>
+
+        <!-- TOAST -->
+        <div id="toast" role="status" aria-live="polite">
+            <span id="toastMsg" style="font-size: 13px; font-weight: 600"></span>
+            <button
+                type="button"
+                id="toastUndoBtn"
+                class="btn btn-primary btn-sm"
+                hidden
+            >
+                Undo
+            </button>
+        </div>
+
+        <script src="app.js" defer></script>
+    </body>
+</html>
